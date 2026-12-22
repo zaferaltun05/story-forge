@@ -1,0 +1,8 @@
+node_modules/
+target/
+dist/
+src-tauri/gen/
+releases/*
+!releases/README.md
+tests/window/failure.png
+*.log
