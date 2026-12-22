@@ -1,0 +1,53 @@
+import { invoke } from '@tauri-apps/api/core';
+
+export type Info = { title: string; author: string; language: 'tr' | 'en'; bookGoal: number; dailyGoal: number; notes: string };
+export type Status = 'idea' | 'draft' | 'revision' | 'final';
+export type ChapterInfo = { id: number; title: string; synopsis: string; status: Status; words: number };
+export type Chapter = ChapterInfo & { doc: string };
+export type Version = { id: number; created: string; words: number; reason: 'auto' | 'shrink' | 'restore' };
+export type Kind = 'character' | 'place' | 'item' | 'note';
+export type Entity = { id: number | null; kind: Kind; name: string; aliases: string[]; summary: string; fields: [string, string][]; notes: string };
+export type StoryEvent = { id: number | null; title: string; moment: string; description: string; chapter: number | null; entities: number[] };
+export type Hit = { chapter: number; title: string; index: number; range: [number, number]; before: string; hit: string; after: string };
+export type Mention = { chapter: number; title: string; count: number };
+export type Progress = { total: number; today: number; streak: number; days: [string, number][] };
+export type Opened = { path: string; info: Info; backupError: Failure | null };
+export type Recent = { path: string; title: string; words: number; missing?: boolean };
+export type Settings = { language?: 'en' | 'tr'; theme?: 'auto' | 'light' | 'dark'; fontSize?: number; guideDone?: boolean; recent: Recent[]; version: string };
+export type Failure = { key: string; detail: string };
+export type Format = 'epub' | 'markdown' | 'text';
+
+export const api = {
+  settings: () => invoke<Settings>('settings'),
+  setSetting: <K extends keyof Settings>(key: K, value: Settings[K]) => invoke<void>('settings_set', { key, value }),
+  create: (path: string, info: Info) => invoke<Opened>('book_create', { path, info }),
+  open: (path: string) => invoke<Opened>('book_open', { path }),
+  sample: (path: string, turkish: boolean) => invoke<Opened>('book_sample', { path, turkish }),
+  close: () => invoke<void>('book_close'),
+  importText: (path: string, untitled: string) => invoke<number>('book_import', { path, untitled }),
+  exportBook: (format: Format, path: string) => invoke<void>('book_export', { format, path }),
+  setInfo: (info: Info) => invoke<void>('info_set', { info }),
+  chapters: () => invoke<ChapterInfo[]>('chapters'),
+  chapter: (id: number) => invoke<Chapter>('chapter', { id }),
+  addChapter: (title: string, after: number | null) => invoke<number>('chapter_add', { title, after }),
+  setChapter: (c: ChapterInfo) => invoke<void>('chapter_set', { id: c.id, title: c.title, synopsis: c.synopsis, status: c.status }),
+  orderChapters: (ids: number[]) => invoke<void>('chapter_order', { ids }),
+  deleteChapter: (id: number) => invoke<void>('chapter_delete', { id }),
+  saveText: (id: number, doc: string) => invoke<{ words: number; progress: Progress }>('chapter_save', { id, doc }),
+  present: (id: number) => invoke<number[]>('chapter_present', { id }),
+  trash: () => invoke<[number, string, string][]>('trash'),
+  restoreChapter: (id: number) => invoke<number>('trash_restore', { id }),
+  versions: (chapter: number) => invoke<Version[]>('versions', { chapter }),
+  versionDoc: (id: number) => invoke<string>('version_doc', { id }),
+  restoreVersion: (id: number) => invoke<Chapter>('version_restore', { id }),
+  entities: () => invoke<Entity[]>('entities'),
+  saveEntity: (entity: Entity) => invoke<number>('entity_save', { entity }),
+  deleteEntity: (id: number) => invoke<void>('entity_delete', { id }),
+  mentions: (id: number) => invoke<Mention[]>('entity_mentions', { id }),
+  events: () => invoke<StoryEvent[]>('events'),
+  saveEvent: (event: StoryEvent) => invoke<number>('event_save', { event }),
+  deleteEvent: (id: number) => invoke<void>('event_delete', { id }),
+  orderEvents: (ids: number[]) => invoke<void>('event_order', { ids }),
+  search: (query: string) => invoke<Hit[]>('search', { query }),
+  progress: () => invoke<Progress>('progress'),
+};
