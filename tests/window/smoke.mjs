@@ -13,7 +13,6 @@ const exe = path.resolve(args.find(a => !a.startsWith('--')) ?? path.join(root, 
 const shots = args.includes('--shots') ? path.join(root, 'docs/screenshots') : null;
 const work = mkdtempSync(path.join(tmpdir(), 'storyforge-ui-'));
 const file = name => path.join(work, name);
-const PORT = 9400 + process.pid % 500;
 const SHOWN = new Set(['library-light-en', 'write-light-en', 'write-dark-tr', 'world-light-en', 'timeline-dark-en', 'search-light-tr', 'goals-light-en', 'publish-dark-en']);
 let count = 0;
 const ok = name => { count++; console.log(`ok   ${name}`); };
@@ -29,7 +28,7 @@ const saved = () => page.until("document.querySelector('.save-state.saved')", 't
 
 try {
   const t0 = Date.now();
-  page = await launch(exe, file('data'), PORT);
+  page = await launch(exe, file('data'));
   await page.until("document.querySelector('dialog[open]')", 'guide');
   console.log(`     window usable after ${Date.now() - t0} ms`);
   await invoke('settings_set', { key: 'language', value: 'en' }); await invoke('settings_set', { key: 'theme', value: 'light' });
@@ -100,7 +99,7 @@ try {
   await page.send('Input.insertText', { text: 'Kapanış' });
   await page.closeWindow();
   assert.ok(existsSync(file('Novel backups')));
-  page = await launch(exe, file('data'), PORT + 1);
+  page = await launch(exe, file('data'));
   await page.click('.spine', 'Novel');
   await page.click('.chapter-list button', 'Untitled');
   await page.until("document.querySelector('.manuscript')?.textContent.includes('Kapanış')", 'last words after closing the window');

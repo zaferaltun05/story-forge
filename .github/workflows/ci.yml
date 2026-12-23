@@ -22,6 +22,10 @@ jobs:
       - run: cargo clippy --workspace --all-targets -- -D warnings
       - run: ./build.ps1 -Installer
         shell: pwsh
+      # The runner is an administrator. For those WebView2 ignores the variable that opens the debugging port and reads only this policy.
+      - name: Let the window test attach
+        shell: pwsh
+        run: New-Item 'HKLM:\SOFTWARE\Policies\Microsoft\Edge\WebView2\AdditionalBrowserArguments' -Force | New-ItemProperty -Name 'storyforge.exe' -Value '--remote-debugging-port=0'
       - run: npm run test:window
       - uses: actions/upload-artifact@v4
         with:
