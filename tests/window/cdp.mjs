@@ -7,11 +7,11 @@ export const sleep = ms => new Promise(r => setTimeout(r, ms));
 export async function launch(exe, data, port) {
   const child = spawn(exe, [], { env: { ...process.env, STORYFORGE_DATA: data, WEBVIEW2_USER_DATA_FOLDER: `${data}-webview`, WEBVIEW2_ADDITIONAL_BROWSER_ARGUMENTS: `--remote-debugging-port=${port}` } });
   let target;
-  for (let i = 0; i < 100 && !target; i++) {
+  for (let i = 0; i < 600 && !target && child.exitCode === null; i++) { // the first start on a new computer is slow
     await sleep(100);
     try { target = (await (await fetch(`http://127.0.0.1:${port}/json`)).json()).find(x => x.type === 'page' && x.url.includes('tauri.localhost')); } catch { /* not up yet */ }
   }
-  if (!target) { child.kill(); throw new Error('The window did not open'); }
+  if (!target) { child.kill(); throw new Error(`The window did not open (exit code ${child.exitCode})`); }
   const ws = new WebSocket(target.webSocketDebuggerUrl);
   await new Promise((ok, bad) => { ws.onopen = ok; ws.onerror = bad; });
   let id = 0;
