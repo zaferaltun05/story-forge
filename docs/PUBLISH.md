@@ -1,5 +1,7 @@
 # Publishing notes
 
+Published at <https://github.com/zaferaltun05/story-forge>. First release: [v1.0.0](https://github.com/zaferaltun05/story-forge/releases/tag/v1.0.0).
+
 - **Repository name:** `story-forge`
 - **Description:** Offline writing studio for novels: chapters with version history, characters, timeline, goals and EPUB export. One book, one file.
 - **Topics:** `writing` `novel` `editor` `epub` `tauri` `rust` `react` `typescript` `sqlite` `offline-first`

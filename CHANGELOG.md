@@ -1,6 +1,6 @@
 # Changelog
 
-## 1.0.0 — not published yet
+## 1.0.0 - 2026-12-23
 
 First version: library, chapter editor with versions and trash, characters, places, objects and notes, timeline,
 search, goals, export to EPUB 3, Markdown and TXT, import, backups, sample book, English and Turkish, two themes.
