@@ -11,9 +11,15 @@ if (-not $SkipTests) {
     Invoke-Checked { cargo test -p storyforge-core }
     Invoke-Checked { npm test }
 }
+# Compilers write the places of source files into the program. They would show the name of the Windows account.
+$cargo = if ($env:CARGO_HOME) { $env:CARGO_HOME } else { Join-Path $HOME '.cargo' }
+$env:CARGO_ENCODED_RUSTFLAGS = @("--remap-path-prefix=$HOME=home", "--remap-path-prefix=$cargo=cargo", "--remap-path-prefix=$PSScriptRoot=storyforge") -join [char]0x1f
+# The same for the C code of SQLite. This setting cannot hold spaces.
+if ($HOME -notmatch ' ') { $env:CFLAGS = "/d1trimfile:$HOME\" }
 if ($Installer) { Invoke-Checked { npx tauri build } } else { Invoke-Checked { npx tauri build --no-bundle } }
 $out = Join-Path $PSScriptRoot "releases/$version"
 $app = Join-Path $out 'StoryForge'
+if ([Text.Encoding]::GetEncoding(28591).GetString([IO.File]::ReadAllBytes("$PSScriptRoot/target/release/storyforge.exe")).Contains($HOME)) { throw 'The program contains the path of your user folder. The package was not built.' }
 if (Test-Path $app) { Remove-Item $app -Recurse -Force }
 New-Item -ItemType Directory -Force $app | Out-Null
 Copy-Item target/release/storyforge.exe (Join-Path $app 'StoryForge.exe')

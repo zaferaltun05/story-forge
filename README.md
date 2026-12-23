@@ -58,6 +58,10 @@ Rust · Tauri 2 · React 19 · TypeScript · TipTap · SQLite. Needs Rust (MSVC)
 
 The program makes no network requests. Books, settings and backups stay on your computer and are **not encrypted**. See [SECURITY](SECURITY.md), [PRIVACY](docs/PRIVACY.md) and the [known limitations](docs/KNOWN_LIMITATIONS.md).
 
+## How it was made
+
+StoryForge was developed with AI coding agents (Claude Code and Antigravity) under human direction. An agent that did not write the code reviewed it; see [docs/REVIEW.md](docs/REVIEW.md).
+
 ## Licence
 
 [MIT](LICENSE). Libraries: [THIRD_PARTY_NOTICES](THIRD_PARTY_NOTICES.md).

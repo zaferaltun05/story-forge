@@ -16,3 +16,7 @@ The thing to protect is the manuscript: against loss first, against a harmful fi
 take the path from the page, which gets it from the Windows file dialog.
 
 Please report vulnerabilities privately through GitHub Security Advisories once the repository is public.
+
+## Reporting
+
+Please use *Report a vulnerability* in the Security tab of the repository, not a public issue. Only the latest version is supported.

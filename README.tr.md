@@ -40,6 +40,10 @@ Program kod imzalı değildir, bu yüzden SmartScreen uyarı gösterebilir.
 
 Program ağ isteği yapmaz. Kitaplar, ayarlar ve yedekler bilgisayarınızda kalır ve **şifrelenmez**. Ayrıntılar: [SECURITY](SECURITY.md), [PRIVACY](docs/PRIVACY.md), [bilinen sınırlar](docs/KNOWN_LIMITATIONS.md).
 
+## Nasıl geliştirildi?
+
+StoryForge, insan yönlendirmesiyle yapay zekâ kodlama ajanları (Claude Code ve Antigravity) kullanılarak geliştirildi. Kodu, yazmayan bir ajan ayrıca denetledi; bkz. [docs/REVIEW.md](docs/REVIEW.md).
+
 ## Lisans
 
 [MIT](LICENSE)
