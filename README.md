@@ -29,10 +29,10 @@ A long story is more than its text: who knows what, in which order things happen
 
 Requires Windows 10 or 11, x64, and the WebView2 Runtime, which is part of current Windows versions.
 
-There is no published download yet. Build the portable package yourself:
+Download the ZIP from the [releases page](https://github.com/zaferaltun05/story-forge/releases), compare it with `SHA256SUMS.txt`, unpack it and start `StoryForge.exe`. Or build the package yourself:
 
 ```powershell
-git clone <this repository>
+git clone https://github.com/zaferaltun05/story-forge.git
 cd story-forge
 ./build.ps1          # tests, then releases/<version>/StoryForge-<version>-win-x64.zip
 ./build.ps1 -Installer   # also a setup program (Tauri downloads NSIS once)

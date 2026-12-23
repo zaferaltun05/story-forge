@@ -23,10 +23,10 @@ Uzun bir hikâye yalnızca metinden oluşmaz: kim neyi biliyor, olaylar hangi s�
 
 ## Kurulum
 
-Windows 10 veya 11 (x64) ve güncel Windows'ta hazır gelen WebView2 gerekir. Henüz yayımlanmış bir indirme yoktur; paketi kendiniz oluşturabilirsiniz:
+Windows 10 veya 11 (x64) ve güncel Windows'ta hazır gelen WebView2 gerekir. ZIP dosyasını [sürümler sayfasından](https://github.com/zaferaltun05/story-forge/releases) indirin, `SHA256SUMS.txt` ile karşılaştırın, açın ve `StoryForge.exe` dosyasını başlatın. Paketi kendiniz de derleyebilirsiniz:
 
 ```powershell
-git clone <bu depo>
+git clone https://github.com/zaferaltun05/story-forge.git
 cd story-forge
 ./build.ps1          # testler, ardından releases/<sürüm> içinde taşınabilir zip
 ./build.ps1 -Installer   # ayrıca kurulum dosyası (Tauri bir kez NSIS indirir)
